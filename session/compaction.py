@@ -36,7 +36,7 @@ class CompactionEngine:
             return False
 
         keep_turns = max(self.settings.compaction.keep_last_turns, 0)
-        cutoff_turn = max(self.history.turn_counter - keep_turns + 1, 1)
+        cutoff_turn = max(self.history.turn_counter - keep_turns - 1, 1)
 
         candidates = [
             record
