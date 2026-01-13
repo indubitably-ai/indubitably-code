@@ -73,6 +73,20 @@ def handle_slash_command(line: str, session: ContextSession) -> tuple[bool, str]
             return True, f"Removed pin {identifier}"
         return True, f"Pin {identifier} not found"
 
+    if command == "skill" or command == "skills":
+        from skills import discover_skills
+
+        skills = discover_skills()
+        if not skills:
+            return True, "No skills available. Add skills to ~/.claude/skills/ or .claude/skills/"
+        lines = ["Available skills:", ""]
+        for name, metadata in sorted(skills.items()):
+            lines.append(f"  {name}")
+            lines.append(f"    {metadata.description}")
+            lines.append(f"    Path: {metadata.path}")
+            lines.append("")
+        return True, "\n".join(lines)
+
     return True, "Unknown command"
 
 

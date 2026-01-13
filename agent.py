@@ -257,6 +257,13 @@ def run_agent(
     agents_doc = load_agents_md()
     if agents_doc:
         context.register_system_text(agents_doc.system_text())
+
+    # Load and register skill metadata for system prompt
+    from skills import discover_skills, format_skills_for_system_prompt
+
+    skills = discover_skills()
+    if skills:
+        context.register_system_text(format_skills_for_system_prompt(skills))
     packer = PromptPacker(context)
     client = Anthropic()
     debug_log_path = Path(tool_debug_log_path).expanduser().resolve() if tool_debug_log_path else None
